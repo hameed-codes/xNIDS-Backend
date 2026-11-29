@@ -1,11 +1,17 @@
 import express from 'express'
+import cookieParser from 'cookie-parser';
 import healthRoutes from './routes/health.routes.js'
+import authRoutes from './routes/auth.routes.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js';
+
 
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
+
 app.use('/api/health', healthRoutes);
+app.use('/api/auth', authRoutes);
 
 
 app.use(notFound);
