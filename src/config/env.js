@@ -9,7 +9,8 @@ const env = {
     adminUsername: process.env.ADMIN_USERNAME,
     adminEmail: process.env.ADMIN_EMAIL,
     adminPassword: process.env.ADMIN_PASSWORD,
-    ingestApiKey: process.env.INGEST_API_KEY
+    ingestApiKey: process.env.INGEST_API_KEY,
+    clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173'
 }
 
 if (!env.databaseUrl || !env.jwtSecret || !env.ingestApiKey) {
