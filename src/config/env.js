@@ -8,10 +8,11 @@ const env = {
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
     adminUsername: process.env.ADMIN_USERNAME,
     adminEmail: process.env.ADMIN_EMAIL,
-    adminPassword: process.env.ADMIN_PASSWORD
+    adminPassword: process.env.ADMIN_PASSWORD,
+    ingestApiKey: process.env.INGEST_API_KEY
 }
 
-if (!env.databaseUrl || !env.jwtSecret) {
+if (!env.databaseUrl || !env.jwtSecret || !env.ingestApiKey) {
   throw new Error('Missing required environment variables');
 }
 
